@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),{UtteranceGate,pcmWav}=require('./vad.js');
+const gate=new UtteranceGate(16000),silence=new Float32Array(1600),loud=new Float32Array(1600);loud.fill(.09);
+let started=false,clip=null;for(let i=0;i<6;i++)assert.equal(gate.push(silence).clip,null);for(let i=0;i<5;i++){const x=gate.push(loud);started||=x.started;assert.equal(x.clip,null)}for(let i=0;i<9;i++){const x=gate.push(silence);if(x.clip)clip=x.clip}assert(started);assert(clip&&clip.length>16000);const wav=new DataView(pcmWav(clip,16000));assert.equal(wav.getUint32(24,true),16000);assert.equal(wav.getUint16(22,true),1);console.log('VAD_PCM_TEST_OK',clip.length);

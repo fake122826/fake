@@ -1,0 +1,22 @@
+name: Source checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest -v test_memory_archive
+      - run: node test_vad.js
+      - run: node test_profile.js
+      - run: python -m py_compile server.py memory_archive.py portrait_mode.py muse_service.py muse_worker.py muse_stream_lab.py avatar_worker.py install_torch.py setup_models.py setup_portrait.py setup_muse.py
+      - run: node --check vad.js
+      - run: node --check profile.js

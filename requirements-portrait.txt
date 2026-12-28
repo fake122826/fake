@@ -1,0 +1,11 @@
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+onnxruntime==1.23.2
+mediapipe==0.10.21
+jax==0.4.38
+jaxlib==0.4.38
+librosa==0.11.0
+filetype==1.2.0
+imageio==2.39.0
+imageio-ffmpeg==0.8.2
+scikit-image==0.26.0
