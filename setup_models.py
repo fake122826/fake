@@ -35,7 +35,13 @@ def extract(path):
             else: raise RuntimeError('Unexpected archive entry type')
 if __name__=='__main__':
     os.environ['HF_HUB_DISABLE_TELEMETRY']='1'
-    snapshot_download('Qwen/Qwen2.5-0.5B-Instruct',revision='7ae557604adf67be50417f59c2c2f167def9a775',local_dir=MODELS/'qwen',allow_patterns=['*.json','*.safetensors','merges.txt','vocab.json','LICENSE','README.md'])
+    q=MODELS/'qwen'
+    expected='fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe'
+    essentials=['config.json','generation_config.json','merges.txt','tokenizer_config.json','tokenizer.json','vocab.json']
+    if not all((q/name).is_file() for name in essentials) or not (q/'model.safetensors').is_file() or not verify(q/'model.safetensors',expected):
+        snapshot_download('Qwen/Qwen2.5-0.5B-Instruct',revision='7ae557604adf67be50417f59c2c2f167def9a775',local_dir=q,allow_patterns=['*.json','*.safetensors','merges.txt','vocab.json','LICENSE','README.md'])
+    if not verify(q/'model.safetensors',expected):raise RuntimeError('Qwen checkpoint SHA-256 mismatch')
+    print('Verified Qwen checkpoint SHA-256.',flush=True)
     for url,name,sha,marker in SPECS:
         if name in ("zipvoice.tar.bz2","vocos_24khz.onnx") and "--voice-research-noncommercial" not in sys.argv:
             print("Skipping optional research-only voice clone model:",name);continue
