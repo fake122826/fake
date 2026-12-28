@@ -190,5 +190,5 @@ if __name__=='__main__':
    print('ASR',recognize(speak('今天我们一起回顾记忆。')),flush=True)
   print('TEST_OK',flush=True)
  else:
-  print(f'MemoryEcho running locally: http://127.0.0.1:{PORT}',flush=True)
+  print(f'fake running locally: http://127.0.0.1:{PORT}',flush=True)
   ThreadingHTTPServer(('127.0.0.1',PORT),H).serve_forever()

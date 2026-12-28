@@ -1,6 +1,6 @@
 # 免责声明 / Disclaimer
 
-**记忆回声是本机运行的 AI 记忆辅助开发预览，不是数字复活服务。**
+**fake 是本机运行的 AI 记忆辅助开发预览，不是数字复活服务。**
 
 ## 关于生成内容
 
@@ -20,4 +20,4 @@
 
 ## English summary
 
-MemoryEcho is an experimental AI-assisted memory tool, not a real person, resurrection service, psychological treatment, or emergency support. Generated messages and media are simulations and may be inaccurate. Do not interpret them as a real person's identity, consent, testament or decisions. Software and model licenses are separate. Mandatory legal duties are not waived by this disclaimer.
+fake is an experimental AI-assisted memory tool, not a real person, resurrection service, psychological treatment, or emergency support. Generated messages and media are simulations and may be inaccurate. Do not interpret them as a real person's identity, consent, testament or decisions. Software and model licenses are separate. Mandatory legal duties are not waived by this disclaimer.

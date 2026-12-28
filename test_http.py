@@ -10,7 +10,7 @@ try:
         try: assert get('/api/status')[0]==200;break
         except OSError: time.sleep(1)
     else: raise RuntimeError('server failed to start')
-    assert '记忆回声' in get('/')[1].decode()
+    assert 'fake' in get('/')[1].decode()
     d={'text':'院子里的茉莉花','archive':['院子里种了茉莉花'] }
     status,data=get('/api/reply',json.dumps(d,ensure_ascii=False).encode(),{'Content-Type':'application/json'})
     obj=json.loads(data)

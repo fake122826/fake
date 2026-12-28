@@ -1,10 +1,10 @@
-# 记忆回声 · MemoryEcho
+# fake
 
 > 在自己的电脑里，用 AI 帮助回顾经授权的记忆。它是人工智能模拟，不是真正的亲人、逝者，也不是心理治疗服务。
 
 **当前版本 V0.4 开发预览**，尚非正式商用版本。
 
-记忆回声通过经授权的照片、声音和文字记忆，探索用本地 AI 语音、视频互动回顾珍贵回忆。其目标是保存情感与记忆，而非复活逝者或替代真实的人际关系。
+fake 通过经授权的照片、声音和文字记忆，探索用本地 AI 语音、视频互动回顾珍贵回忆。其目标是保存情感与记忆，而非复活逝者或替代真实的人际关系。
 
 ## 功能
 - 本地中文语音识别、语音合成、文字对话
@@ -51,4 +51,4 @@
 照片和声音由使用者主动选择；当前会话内处理，照片渲染使用本地临时文件并在正常退出/打断时清除。异常断电并不能保证安全擦除，勿在共享电脑处理私密素材。服务仅监听 127.0.0.1，不要公开端口。仓库不含预训练权重，第三方素材、模型和许可参阅 THIRD_PARTY.md；详细隐私边界和档案加密设计见 SECURITY.md。
 
 ## English
-MemoryEcho is a local-first AI memory-assistance developer preview, explicitly not a real person or a substitute for human relationships. Local voice, text memories, and experimental progressive portrait lip-sync are implemented. Playback and input are turn-taking, not full-duplex. Voice and portrait models are separate optional research downloads; their licences must be reviewed independently. Do not use another person's identity or likeness without verifiable consent. No private assets, model weights, or API credentials are included.
+fake is a local-first AI memory-assistance developer preview, explicitly not a real person or a substitute for human relationships. Local voice, text memories, and experimental progressive portrait lip-sync are implemented. Playback and input are turn-taking, not full-duplex. Voice and portrait models are separate optional research downloads; their licences must be reviewed independently. Do not use another person's identity or likeness without verifiable consent. No private assets, model weights, or API credentials are included.
